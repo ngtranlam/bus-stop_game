@@ -1,5 +1,7 @@
 """Campus Bus Challenge (캠퍼스 셔틀 정차 챌린지)
 
+컴퓨팅 사고 기말 프로젝트 — 학번: 202318055 / 성명: 팜 응옥 아잉
+
 Nhấn Space đúng lúc để dừng xe buýt trường sao cho TÂM xe trùng tâm trạm.
 Cấu trúc theo 5 hàm chính của môn học:
     init() -> handle_input() -> update_game() -> render() -> run_game()
