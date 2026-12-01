@@ -19,7 +19,7 @@ import pygame  # noqa: E402
 
 
 def load_game():
-    """Nạp file game theo đường dẫn vì tên file nộp bài có dấu cách, không import trực tiếp được."""
+    """Nạp file game theo đường dẫn vì tên file nộp bài bắt đầu bằng chữ số, không import trực tiếp được."""
     project_dir = Path(__file__).resolve().parent.parent
     matches = sorted(project_dir.glob("*FinalProject.py"))
     if len(matches) != 1:

@@ -1,0 +1,37 @@
+name: Build Windows exe
+
+# Chạy tay từ tab Actions, hoặc tự chạy khi push lên main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: campus-bus-challenge
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt -r requirements-build.txt
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build exe
+        run: python -m PyInstaller --onefile --windowed --clean --noconfirm --name 20231855_FinalProject 20231855_FinalProject.py
+
+      - name: Package submission zip
+        run: python package_submission.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 20231855_FinalProject
+          path: campus-bus-challenge/submission/20231855_FinalProject.zip
