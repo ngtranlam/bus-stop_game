@@ -39,6 +39,9 @@ def build_zip(files: list[tuple[Path, str]]) -> Path:
 
 
 def main() -> int:
+    # Console Windows (cp1252/cp949) không in được tiếng Việt, nên ép UTF-8.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     try:
         files = collect_files()
     except FileNotFoundError as error:
